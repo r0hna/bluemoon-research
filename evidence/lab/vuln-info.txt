@@ -1,0 +1,32 @@
+PS C:\lab> .\patch-check.ps1
+
+BlueMoon exposure check: DESKTOP-EFK8J0I
+
+Windows (CVE-2026-85880)
+  Microsoft Windows 11 Pro  10.0.26200.6584
+  [NOT AFFECTED] Build is not targeted by BlueMoon.
+  Targeted by BlueMoon: False
+
+Browsers (CVE-2026-85046, CVE-2026-87491): 3 install(s) found
+  [1] Google Chrome  159.0.8154.113  (Per-machine)
+      [PATCHED] Both V8 fixes present.
+      C:\Program Files\Google\Chrome\Application\chrome.exe  (found by: Folder,AppPaths,Uninstall,Running)
+  [2] Microsoft Edge  140.0.3485.66  (Per-machine)
+      [VULNERABLE] Update to 153.0.4234.32 or later.
+      Missing: CVE-2026-85046, CVE-2026-87491
+      C:\Program Files (x86)\Microsoft\Edge\Application\140.0.3485.66\msedge.exe  (found by: Uninstall)
+  [3] Microsoft Edge  140.0.3485.66  (Per-machine)
+      [VULNERABLE] Update to 153.0.4234.32 or later.
+      Missing: CVE-2026-85046, CVE-2026-87491
+      C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe  (found by: Folder,AppPaths,Uninstall)
+
+Summary by browser
+
+Browser        Installs Versions       Vulnerable Review Patched
+-------        -------- --------       ---------- ------ -------
+Google Chrome         1 159.0.8154.113          0      0       1
+Microsoft Edge        2 140.0.3485.66           2      0       0
+
+
+
+Result: PARTIAL EXPOSURE: at least one link is unpatched

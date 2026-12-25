@@ -1,0 +1,52 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261224082125
+Username: <HOST>\<USER>
+RunAs User: <HOST>\<USER>
+Configuration Name: 
+Machine: <HOST> (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ep bypass
+Process ID: 7624
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: <IP>
+**********************
+Transcript started, output file is C:\lab\evidence\C_patchcheck.txt
+PS C:\lab> .\blueemoon-patch-check.ps1
+
+BlueMoon exposure check: <HOST>
+Not running as administrator: other users' installs and running browsers may be missed.
+
+Windows (CVE-2026-85880)
+  Microsoft Windows 11 Pro  10.0.26200.6584
+  [NOT AFFECTED] Build is not targeted by BlueMoon.
+  Targeted by BlueMoon: False
+
+Browsers (CVE-2026-85046, CVE-2026-87491): 3 install(s) found
+  [1] Google Chrome  159.0.8154.113  (Per-machine)
+      [PATCHED] Both V8 fixes present.
+      C:\Program Files\Google\Chrome\Application\chrome.exe  (found by: Folder,AppPaths,Uninstall)
+  [2] Microsoft Edge  159.0.4402.78  (Per-machine)
+      [PATCHED] Both V8 fixes present.
+      C:\Program Files (x86)\Microsoft\Edge\Application\159.0.4402.78\msedge.exe  (found by: Uninstall)
+  [3] Microsoft Edge  159.0.4402.78  (Per-machine)
+      [PATCHED] Both V8 fixes present.
+      C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe  (found by: Folder,AppPaths,Uninstall)
+
+Summary by browser
+
+Browser        Installs Versions       Vulnerable Review Patched
+-------        -------- --------       ---------- ------ -------
+Google Chrome         1 159.0.8154.113          0      0       1
+Microsoft Edge        2 159.0.4402.78           0      0       2
+Result: NO EXPOSURE FOUND
+PS C:\lab> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261224082148
+**********************

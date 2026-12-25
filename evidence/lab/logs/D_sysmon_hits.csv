@@ -1,0 +1,34 @@
+"TimeCreated","Id","Message"
+"12/24/2026 8:29:32 AM","11","File created:
+RuleName: EXE
+UtcTime: 2026-12-24 16:29:32.023
+ProcessGuid: {5c3e24c9-486b-6b2d-cb01-000000000500}
+ProcessId: 4620
+Image: C:\WINDOWS\system32\curl.exe
+TargetFilename: C:\Users\<USER>\AppData\Local\Temp\bluemoon_test.exe
+CreationUtcTime: 2026-12-24 16:27:04.384
+User: <HOST>\<USER>"
+"12/24/2026 8:29:31 AM","1","Process Create:
+RuleName: -
+UtcTime: 2026-12-24 16:29:31.934
+ProcessGuid: {5c3e24c9-486b-6b2d-cb01-000000000500}
+ProcessId: 4620
+Image: C:\Windows\System32\curl.exe
+FileVersion: 8.14.1
+Description: The curl executable
+Product: The curl executable
+Company: curl, https://curl.se/
+OriginalFileName: curl.exe
+CommandLine: ""C:\WINDOWS\system32\curl.exe"" -o C:\Users\<USER>\AppData\Local\Temp\bluemoon_test.exe file:///C:/Windows/System32/notepad.exe
+CurrentDirectory: C:\lab\
+User: <HOST>\<USER>
+LogonGuid: {5c3e24c9-442f-6b2d-d6ac-030000000000}
+LogonId: 0x3ACD6
+TerminalSessionId: 1
+IntegrityLevel: High
+Hashes: MD5=2B01E90AB772A731D14226A8CF0D2F1D,SHA256=26732957D586965A2D37D24AC8F384C6502A730DFD9D35212980712A20DC2291,IMPHASH=B0479DCAC6A0FB5780B42AAE7CBF2B55
+ParentProcessGuid: {5c3e24c9-479b-6b2d-a801-000000000500}
+ParentProcessId: 4652
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentCommandLine: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentUser: <HOST>\<USER>"

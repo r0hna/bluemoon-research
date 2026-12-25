@@ -1,0 +1,32 @@
+title: Unsigned DLL Loaded by Chrome From User-Writable Path
+id: 514871b6-3e20-447c-a8d7-c72a4cd9548f
+status: experimental
+description: >
+  Detects chrome.exe loading an unsigned DLL from a temp, roaming AppData or
+  Public folder. Reflectively loaded DLLs (as used by BlueMoon's recon and
+  kernel stages) do not create image-load events, so this only catches
+  disk-backed variants; pair it with memory scanning.
+references:
+  - https://www.volexity.com/blog/2026/10/16/mind-the-patch-gap-part-3-analysis-with-volexity-volcano-threat-intel-and-mcp/
+author: Rohit
+date: 2026-12-20
+tags:
+  - attack.defense-evasion
+  - attack.t1620
+  - attack.t1574.001
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\chrome.exe'
+    Signed: 'false'
+    ImageLoaded|contains:
+      - '\AppData\Local\Temp\'
+      - '\AppData\Roaming\'
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+  condition: selection
+falsepositives:
+  - Unsigned third-party plugins or accessibility tools installed per user
+level: medium

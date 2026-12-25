@@ -1,0 +1,32 @@
+title: Curl Writes Executable to User-Writable Folder
+id: 5775e507-4190-48c9-af3b-8048a83fc19f
+status: experimental
+description: >
+  Detects curl.exe creating an executable file in a temp, AppData or Public
+  folder, matching BlueMoon's default download of an executable to %TEMP%.
+references:
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+author: Rohit
+date: 2026-12-20
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\curl.exe'
+    TargetFilename|contains:
+      - '\AppData\'
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+    TargetFilename|endswith:
+      - '.exe'
+      - '.dll'
+      - '.scr'
+      - '.msi'
+  condition: selection
+falsepositives:
+  - Developer, installer or IT scripts that use curl to fetch tools into user folders
+level: high

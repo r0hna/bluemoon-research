@@ -1,0 +1,40 @@
+title: Chromium Secure Preferences Written by Non-Browser Process
+id: 50191a7e-2218-40be-b000-300b8e307677
+status: experimental
+description: >
+  Detects a process other than the browser writing a Chromium "Secure
+  Preferences" or "Preferences" file, as BlueMoon follow-on tooling
+  (SUPERSTOMP / GemStone) did to install a fake Google Gemini extension.
+references:
+  - https://www.volexity.com/blog/2026/09/09/mind-the-patch-gap-multiple-chinese-threat-actors-chain-0-day-exploits-in-chrome-windows/
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+author: Rohit
+date: 2026-12-20
+tags:
+  - attack.persistence
+  - attack.t1176.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|contains:
+      - '\Google\Chrome\User Data\'
+      - '\Microsoft\Edge\User Data\'
+      - '\BraveSoftware\Brave-Browser\User Data\'
+      - '\Vivaldi\User Data\'
+    TargetFilename|endswith:
+      - '\Secure Preferences'
+      - '\Preferences'
+  filter_browsers:
+    Image|endswith:
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\brave.exe'
+      - '\vivaldi.exe'
+  condition: selection and not filter_browsers
+falsepositives:
+  - Profile backup, sync or migration tools
+  - Browser installers and updaters
+  - Security products that scan or restore browser profiles
+level: high

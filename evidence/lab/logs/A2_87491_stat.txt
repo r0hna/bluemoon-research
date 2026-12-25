@@ -1,0 +1,25 @@
+commit 36079c36283aaf3d0cee0797e46ddc278988f7f2
+Author: Jakob Kummerow <jkummerow@chromium.org>
+Date:   Tue Aug 11 20:27:41 2026 +0200
+
+    [wasm][sandbox] Fix side effects of WasmGetOwnProperty builtin
+    
+    We want this builtin to have no side effects, so it should not
+    invoke any getters.
+    
+    Fixed: 543557673
+    Change-Id: Ifa3c166e54f2084524c562ba2f57d55e0a51bff6
+    Reviewed-on: https://chromium-review.googlesource.com/c/v8/v8/+/8234942
+    Auto-Submit: Jakob Kummerow <jkummerow@chromium.org>
+    Commit-Queue: Jakob Kummerow <jkummerow@chromium.org>
+    Reviewed-by: Thibaud Michaud <thibaudm@chromium.org>
+    Cr-Commit-Position: refs/heads/main@{#109190}
+
+ src/builtins/builtins-definitions.h                |   1 +
+ src/builtins/builtins-wasm-gen.cc                  |  65 +++++++++++
+ src/builtins/wasm.tq                               |  29 -----
+ src/compiler/turboshaft/builtin-call-descriptors.h |  10 +-
+ src/wasm/baseline/liftoff-compiler.cc              |   8 +-
+ src/wasm/turboshaft-graph-interface.cc             |  18 ++-
+ test/mjsunit/sandbox/regress/regress-543557673.js  | 125 +++++++++++++++++++++
+ 7 files changed, 203 insertions(+), 53 deletions(-)

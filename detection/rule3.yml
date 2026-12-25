@@ -1,0 +1,33 @@
+title: Process With Chrome Parent Runs at High or System Integrity
+id: 833ff0db-8d4e-4c26-9d69-f3b226f22f99
+status: experimental
+description: >
+  Chrome's own processes normally run at Medium (browser) or Low/Untrusted
+  (children). A child of chrome.exe at High or System integrity suggests a
+  privilege change, for example after a kernel exploit used from the browser.
+references:
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+  - https://chromium.googlesource.com/chromium/src/+/main/docs/design/sandbox.md
+author: Rohit
+date: 2026-12-20
+tags:
+  - attack.privilege-escalation
+  - attack.t1068
+  - attack.t1134
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: '\chrome.exe'
+  selection_integrity:
+    IntegrityLevel:
+      - 'High'
+      - 'System'
+      - 'S-1-16-12288'
+      - 'S-1-16-16384'
+  condition: all of selection_*
+falsepositives:
+  - Chrome started from an elevated administrator session
+  - Software deployment tools that run Chrome as SYSTEM
+level: medium

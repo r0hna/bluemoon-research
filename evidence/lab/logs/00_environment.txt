@@ -1,0 +1,24 @@
+Date (UTC):      2026-12-24 16:06:35Z
+Windows:         Windows 10 Pro 25H2
+OS build:        26200.6584
+Chrome:          159.0.8154.113
+Sysmon:          
+Network adapters:
+
+Name     Status MacAddress       
+----     ------ ----------       
+Ethernet Up     52-54-00-F6-FF-BA
+
+
+
+Installed updates:
+
+HotFixID  InstalledOn          
+--------  -----------          
+KB5065426 9/15/2025 12:00:00 AM
+KB5064531 9/15/2025 12:00:00 AM
+KB5066613 9/15/2025 12:00:00 AM
+KB5054156 9/15/2025 12:00:00 AM
+
+
+

@@ -1,0 +1,5 @@
+- bluemoon attck chain diagram: https://excalidraw.com/#json=3oEr-o4fadbAdF1lmE-nf,jaWtDVJpbXHtP7cKkbDy7g
+- github: https://github.com/AmpedWasTaken/BlueMoon-Windows-Exploit-Chain/tree/main
+- https://www.volexity.com/blog/2026/09/09/mind-the-patch-gap-multiple-chinese-threat-actors-chain-0-day-exploits-in-chrome-windows/
+- https://www.bleepingcomputer.com/news/security/new-bluemoon-kit-exploited-windows-and-chrome-zero-day-flaws/
+- https://www.securityweek.com/bluemoon-exploit-kit-chains-recent-chrome-windows-zero-days/

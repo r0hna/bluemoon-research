@@ -1,0 +1,41 @@
+title: Chrome Browser Process Spawns Shell or Downloader
+id: d4921f8a-2ef2-4e1f-ae2b-1bc17a592627
+status: experimental
+description: >
+  Detects the Chrome browser process (no --type= switch, so not a renderer or
+  utility child) starting a shell or downloader, as in BlueMoon's default
+  post-exploitation step (chrome.exe -> cmd.exe -> curl.exe).
+references:
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+  - https://www.volexity.com/blog/2026/09/09/mind-the-patch-gap-multiple-chinese-threat-actors-chain-0-day-exploits-in-chrome-windows/
+author: Rohit
+date: 2026-12-20
+tags:
+  - attack.execution
+  - attack.t1203
+  - attack.t1059.003
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: '\chrome.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\curl.exe'
+      - '\mshta.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\rundll32.exe'
+  filter_chrome_child_processes:
+    ParentCommandLine|contains: '--type='
+  condition: all of selection_* and not filter_chrome_child_processes
+falsepositives:
+  - Native messaging hosts and enterprise helper apps launched by Chrome
+  - Protocol handlers or "open download" actions configured to run scripts
+level: high
