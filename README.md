@@ -20,7 +20,7 @@ Phishing URL in email → V8 memory corruption → V8 sandbox escape → Windows
 | 2 | [CVE-2026-87491](cves/CVE-2026-87491.md) | V8 out-of-bounds write (CWE-787) | Escape from the V8 sandbox into the renderer process | Chrome 153.0.8010.36, Edge 153.0.4234.32 * |
 | 3 | [CVE-2026-85880](cves/CVE-2026-85880.md) | Windows ALPC heap-based buffer overflow (CWE-122, CWE-908) | Kernel read/write and `SeDebugPrivilege` in the renderer's token | September 8, 2026 Windows updates |
 
-\* Microsoft's sources disagree: the Security Update Guide gives 153.0.4234.32 and the Edge release notes give 152.0.4191.66. This project uses the higher version as the safe minimum.
+>Microsoft's sources disagree: the Security Update Guide gives 153.0.4234.32 and the Edge release notes give 152.0.4191.66. This project uses the higher version as the safe minimum.
 
 All three CVEs are in CISA's Known Exploited Vulnerabilities catalog.
 
