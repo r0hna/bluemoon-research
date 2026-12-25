@@ -54,11 +54,16 @@ Containment, incident response and hardening steps are in section 7 of the repor
 | [evidence/lab/logs/](evidence/lab/logs/) | V8 patch diffs, patch-check transcript and Sysmon events |
 | [notes/](notes/) | Working notes: claims and links |
 
+
+## Lab setup guide
+[Open setup-guide](/setup-guide.md)
+
+
 ## Patch-check script
 
 The script checks the Windows build and the installed browsers against the fixed versions. It only reads version information and does not test or trigger any vulnerability. It was created using AI, as noted in the file.
 
-```powershell
+```
 # Run as administrator for full coverage
 powershell.exe -ExecutionPolicy Bypass -File .\scripts\bluemoon-patch-check.ps1
 
