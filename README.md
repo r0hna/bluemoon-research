@@ -128,7 +128,7 @@ Unverified points and conflicts between sources are listed in sections 5.8 and 8
 - Chrome Releases: [September 3, 2026](https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01882797386.html), [September 8, 2026](https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0808145027.html)
 - Microsoft: [CVE-2026-85880](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85880)
 
-The full source list is in section 10 of the report.
+>The full source list is in section 10 of the report.
 
 ## Credits
 
